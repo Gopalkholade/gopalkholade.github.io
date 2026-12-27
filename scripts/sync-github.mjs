@@ -9,9 +9,11 @@ dotenv.config();
 function initFirebase() {
   if (getApps().length > 0) return getFirestore();
 
-  // 1. Support GitHub Actions Secret (JSON string)
-  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+  // 1. Support Base64-encoded GitHub Actions secret
+  const b64Config = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
+  if (b64Config) {
+    const decodedJson = Buffer.from(b64Config, 'base64').toString('utf8');
+    const serviceAccount = JSON.parse(decodedJson);
     initializeApp({ credential: cert(serviceAccount) });
     return getFirestore();
   }
@@ -52,7 +54,7 @@ function initFirebase() {
   const keyPath = path.resolve(process.cwd(), 'serviceAccountKey.json');
   if (!fs.existsSync(keyPath)) {
     throw new Error(
-      'Firebase credentials not found. Set FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY, or provide FIREBASE_SERVICE_ACCOUNT or serviceAccountKey.json.'
+      'Firebase credentials not found. Set FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, and FIREBASE_PRIVATE_KEY, or provide FIREBASE_SERVICE_ACCOUNT_BASE64 or serviceAccountKey.json.'
     );
   }
 

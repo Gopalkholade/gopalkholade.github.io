@@ -49,6 +49,18 @@ async function streamJsonFromDrive(driveUrl) {
   return parsed.certifications;
 }
 
+function isPublicCredentialUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const lower = url.toLowerCase();
+  return !lower.includes('drive.google.com') && /^https?:\/\//.test(lower);
+}
+
+function parseIssueDate(dateStr) {
+  if (!dateStr || typeof dateStr !== 'string') return 0;
+  const parsed = Date.parse(`1 ${dateStr}`);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
 async function syncCertificates() {
   const driveUrl = process.env.CERTIFICATES_DRIVE_URL;
   if (!driveUrl) {
@@ -63,22 +75,38 @@ async function syncCertificates() {
       ? JSON.parse(fs.readFileSync(profilePath, 'utf8'))
       : {};
 
-    const existingCerts = Array.isArray(profile.certifications) ? profile.certifications : [];
+    // Treat Drive JSON as the single source of truth, sorted newest-first
+    const deduped = new Map();
+    const sorted = [...certsFromDb].sort(
+      (a, b) => parseIssueDate(b.issue_date) - parseIssueDate(a.issue_date)
+    );
 
-    // Format streamed certs as "Name (Issuer)"
-    const formattedFromStream = certsFromDb.map(c => {
-      const issuer = c.issuer ? ` (${c.issuer})` : '';
-      return `${c.name}${issuer}`.trim();
-    });
+    for (const c of sorted) {
+      const title = String(c.name || '').trim();
+      if (!title) continue;
+      const issuer = c.issuer ? String(c.issuer).trim() : '';
+      const issueDate = c.issue_date ? String(c.issue_date).trim() : '';
+      const publicUrl = isPublicCredentialUrl(c.credential_url) ? c.credential_url.trim() : '';
 
-    // Merge unique preserving order
-    const combined = Array.from(new Set([...formattedFromStream, ...existingCerts]));
+      const key = `${title.toLowerCase()}::${issuer.toLowerCase()}`;
+      if (deduped.has(key)) continue;
 
-    profile.certifications = combined;
+      if (publicUrl || issueDate) {
+        const entry = { title };
+        if (issuer) entry.issuer = issuer;
+        if (issueDate) entry.issueDate = issueDate;
+        if (publicUrl) entry.credentialUrl = publicUrl;
+        deduped.set(key, entry);
+      } else {
+        deduped.set(key, issuer ? `${title} (${issuer})` : title);
+      }
+    }
+
+    const synced = Array.from(deduped.values());
+    profile.certifications = synced;
     fs.writeFileSync(profilePath, JSON.stringify(profile, null, 2) + '\n', 'utf8');
 
-    console.log(`✅ Successfully merged ${formattedFromStream.length} streamed certifications into src/data/profile.json`);
-    console.log(`📊 Total certifications in profile: ${combined.length}`);
+    console.log(`✅ Synced ${synced.length} certifications from Drive into src/data/profile.json (newest first)`);
   } catch (err) {
     console.error('❌ Certificate streaming error:', err.message);
     process.exit(1);

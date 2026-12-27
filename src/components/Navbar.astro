@@ -1,4 +1,5 @@
 ---
+import profileData from '../data/profile.json';
 ---
 <header class="sticky top-0 z-40 backdrop-blur-md bg-canvas/85 border-b border-stroke transition-colors">
   <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
@@ -26,6 +27,7 @@
       <!-- Quick copy email button -->
       <button 
         id="nav-copy-email-btn"
+        data-email={profileData.email}
         class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-stroke bg-surface hover:bg-surface-hover hover:border-stroke-hover text-text-muted hover:text-text-main transition-all cursor-pointer"
         title="Copy email to clipboard (Press 'C')"
       >
@@ -35,7 +37,7 @@
 
       <!-- Resume Button -->
       <a 
-        href="/resume.pdf" 
+        href={profileData.resumeFile} 
         target="_blank" 
         rel="noopener noreferrer" 
         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-accent/30 bg-accent-dim text-accent hover:bg-accent/20 transition-all font-semibold"
@@ -51,9 +53,11 @@
   const copyBtn = document.getElementById('nav-copy-email-btn');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('kholadegopal12@gmail.com').then(() => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      if (!email) return;
+      navigator.clipboard.writeText(email).then(() => {
         if ((window as any).showToast) {
-          (window as any).showToast('Copied kholadegopal12@gmail.com');
+          (window as any).showToast(`Copied ${email}`);
         }
       });
     });

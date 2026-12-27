@@ -4,7 +4,6 @@
   "headline": "Data Analyst & Applied ML Engineer",
   "bio": "Hi, I'm Gopal. I engineer reliable data pipelines, automated ETL workflows, and applied machine learning systems at On Direct Marketing Services in Pune. Day to day, I wrangle complex multi-source datasets with Python, SQL, and PySpark to build clean, validated data products. In my spare time, I experiment with parameter-efficient fine-tuning (PEFT/LoRA), local LLM quantization, and retrieval-augmented systems.",
   "location": "Pune, Maharashtra, India",
-  "phone": "+91 8830081568",
   "email": "kholadegopal12@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/gopalkholade",
   "githubUrl": "https://github.com/GopalKholade",
@@ -41,33 +40,142 @@
     ]
   },
   "certifications": [
-    "Clustering with Python (Infosys)",
-    "Accenture North America - Data Analytics and Visualization Job Simulation (Forage)",
-    "Introduction to Career Skills in Data Analytics (LinkedIn)",
-    "Learning Data Science: Understanding the Basics (LinkedIn)",
-    "Business Analyst and Project Manager Collaboration (LinkedIn)",
-    "Project Management Foundations: Requirements (LinkedIn)",
-    "Requirements Elicitation for Business Analysts: Interviews (LinkedIn)",
-    "Business Analysis Foundations: Business Process Modeling (LinkedIn)",
-    "Requirements Elicitation and Analysis (LinkedIn)",
-    "Business Benefits Realization Foundations (LinkedIn)",
-    "Agile Requirements Foundations (LinkedIn)",
-    "Business Analysis Foundations (LinkedIn)",
-    "What Is Business Analysis? (LinkedIn)",
-    "Java (Sololearn)",
-    "Python Core (Sololearn)",
-    "Time Series Analysis (ARIMA) with R (Coursera)",
-    "Language Classification with Naive Bayes in Python (Coursera)",
-    "Deep Learning with PyTorch : Siamese Network (Coursera)",
-    "Clean Data in SQL using MySQL Workbench (Coursera)",
-    "SQL Window Functions for Analytics (Coursera)",
-    "Amazon Echo Reviews Sentiment Analysis Using NLP (Coursera)",
-    "Data Base Management Systems (NPTEL)",
-    "SQL (Sololearn)",
-    "C++ (Sololearn)",
-    "Complete Machine Learning & Data Science Program (GeeksforGeeks)",
-    "The Fundamentals of Digital Marketing (Google)",
-    "Project Management Foundations: Requirements (NASBA / LinkedIn)",
+    {
+      "title": "McKinsey.org Forward Program",
+      "issuer": "McKinsey.org",
+      "issueDate": "Dec 2026",
+      "credentialUrl": "https://www.credly.com/badges/7ad85303-16ed-4eb6-a414-fa5f53235668/public_url"
+    },
+    {
+      "title": "Clustering with Python",
+      "issuer": "Infosys",
+      "issueDate": "Apr 2024"
+    },
+    {
+      "title": "Learning Data Science: Understanding the Basics",
+      "issuer": "LinkedIn",
+      "issueDate": "Mar 2024"
+    },
+    {
+      "title": "Business Analyst and Project Manager Collaboration",
+      "issuer": "LinkedIn",
+      "issueDate": "Mar 2024"
+    },
+    {
+      "title": "Project Management Foundations: Requirements",
+      "issuer": "LinkedIn",
+      "issueDate": "Mar 2024"
+    },
+    {
+      "title": "Requirements Elicitation for Business Analysts: Interviews",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Business Analysis Foundations: Business Process Modeling",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Requirements Elicitation and Analysis",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Business Benefits Realization Foundations",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Agile Requirements Foundations",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Business Analysis Foundations",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "What Is Business Analysis?",
+      "issuer": "LinkedIn",
+      "issueDate": "Feb 2024"
+    },
+    {
+      "title": "Time Series Analysis (ARIMA) with R",
+      "issuer": "Coursera",
+      "issueDate": "Dec 2023"
+    },
+    {
+      "title": "Language Classification with Naive Bayes in Python",
+      "issuer": "Coursera",
+      "issueDate": "Dec 2023"
+    },
+    {
+      "title": "Deep Learning with PyTorch : Siamese Network",
+      "issuer": "Coursera",
+      "issueDate": "Dec 2023"
+    },
+    {
+      "title": "Clean Data in SQL using MySQL Workbench",
+      "issuer": "Coursera",
+      "issueDate": "Dec 2023"
+    },
+    {
+      "title": "SQL Window Functions for Analytics",
+      "issuer": "Coursera",
+      "issueDate": "Dec 2023"
+    },
+    {
+      "title": "Accenture North America - Data Analytics and Visualization Job Simulation",
+      "issuer": "Forage",
+      "issueDate": "Jul 2023"
+    },
+    {
+      "title": "Java",
+      "issuer": "Sololearn",
+      "issueDate": "Jul 2023"
+    },
+    {
+      "title": "Amazon Echo Reviews Sentiment Analysis Using NLP",
+      "issuer": "Coursera",
+      "issueDate": "Jun 2023"
+    },
+    {
+      "title": "Complete Machine Learning & Data Science Program",
+      "issuer": "GeeksforGeeks",
+      "issueDate": "Apr 2023"
+    },
+    {
+      "title": "Introduction to Career Skills in Data Analytics",
+      "issuer": "LinkedIn",
+      "issueDate": "Mar 2023"
+    },
+    {
+      "title": "SQL",
+      "issuer": "Sololearn",
+      "issueDate": "Jul 2022"
+    },
+    {
+      "title": "Data Base Management Systems",
+      "issuer": "NPTEL",
+      "issueDate": "Mar 2022"
+    },
+    {
+      "title": "Python Core",
+      "issuer": "Sololearn",
+      "issueDate": "Dec 2021"
+    },
+    {
+      "title": "C++",
+      "issuer": "Sololearn",
+      "issueDate": "Dec 2021"
+    },
+    {
+      "title": "The Fundamentals of Digital Marketing",
+      "issuer": "Google",
+      "issueDate": "Jul 2019"
+    },
     "SQL Essential Training (LinkedIn)"
   ],
   "education": {

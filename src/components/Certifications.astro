@@ -1,22 +1,20 @@
 ---
+import type { CertificationEntry } from '../types';
+
 interface Props {
-  certifications?: Array<string | {
-    title: string;
-    issuer?: string;
-    issueDate?: string;
-    credentialUrl?: string;
-    category?: string;
-  }>;
+  certifications?: CertificationEntry[];
 }
 
 const { certifications = [] } = Astro.props;
-const defaultCertificatesUrl = process.env.CERTIFICATES_DRIVE_URL || import.meta.env.CERTIFICATES_DRIVE_URL || '';
 
 // Filter out foundation, introductory, and basic certs
 const excludeKeywords = ['foundation', 'introductory', 'introduction', 'basics', 'fundamental'];
 
 function detectCategory(title: string): string {
   const t = title.toLowerCase();
+  if (t.includes('mckinsey') || t.includes('forward')) {
+    return 'Leadership & Problem-Solving';
+  }
   if (t.includes('machine learning') || t.includes('deep learning') || t.includes('pytorch') || t.includes('nlp') || t.includes('naive bayes') || t.includes('sentiment') || t.includes('clustering')) {
     return 'Machine Learning & AI';
   }
@@ -41,7 +39,6 @@ const filteredCerts = certifications.filter((c) => {
 // Normalize certification objects
 const normalizedCerts = filteredCerts.map((c, index) => {
   if (typeof c === 'string') {
-    // Check if issuer is in parentheses e.g. "Title (Issuer)"
     const match = c.match(/^(.*?)\s*\((.*?)\)$/);
     if (match) {
       const title = match[1].trim();
@@ -49,65 +46,82 @@ const normalizedCerts = filteredCerts.map((c, index) => {
         title,
         issuer: match[2].trim(),
         category: detectCategory(title),
+        issueDate: '',
         order: index + 1,
-        credentialUrl: defaultCertificatesUrl,
+        credentialUrl: '',
       };
     }
     return {
       title: c,
       issuer: 'Industry Credential',
       category: detectCategory(c),
+      issueDate: '',
       order: index + 1,
-      credentialUrl: defaultCertificatesUrl,
+      credentialUrl: '',
     };
   }
   return {
     title: c.title,
     issuer: c.issuer || 'Verified Credential',
     category: c.category || detectCategory(c.title),
-    credentialUrl: c.credentialUrl || defaultCertificatesUrl,
-    issueDate: c.issueDate,
+    issueDate: c.issueDate || '',
+    credentialUrl: c.credentialUrl || '',
     order: index + 1
   };
 });
+
+const categoryCounts = normalizedCerts.reduce((acc, cert) => {
+  acc[cert.category] = (acc[cert.category] || 0) + 1;
+  return acc;
+}, {} as Record<string, number>);
+const categories = Object.keys(categoryCounts);
 ---
 {normalizedCerts.length > 0 && (
   <section id="certifications" class="mb-20">
-    <div class="flex items-center justify-between mb-8 pb-3 border-b border-stroke">
+    <div class="flex items-center justify-between mb-6 pb-3 border-b border-stroke">
       <div class="flex items-center gap-2">
         <span class="font-mono text-xs text-accent-cyan">04.</span>
         <h2 class="text-xs font-mono tracking-widest text-text-dim uppercase">
           Verified Certifications &amp; Credentials
         </h2>
       </div>
-      {defaultCertificatesUrl ? (
-        <a 
-          href={defaultCertificatesUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs font-mono text-accent hover:underline inline-flex items-center gap-1.5"
-          title="Open complete verified credentials archive on Google Drive"
-        >
-          <span>Drive Certificate Archive</span>
-          <span class="text-[10px]">↗</span>
-        </a>
-      ) : (
-        <span class="text-[11px] font-mono text-text-dim hidden sm:inline">
-          continuous skill progression
-        </span>
-      )}
+      <span class="text-[11px] font-mono text-text-dim">
+        {normalizedCerts.length} credentials
+      </span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {categories.length > 1 && (
+      <div class="flex flex-wrap gap-2 mb-6 font-mono text-[11px]" id="cert-filter-tabs">
+        <button
+          class="px-2.5 py-1 rounded bg-surface border border-stroke text-accent cert-filter-btn transition-all cursor-pointer"
+          data-cert-filter="all"
+        >
+          All ({normalizedCerts.length})
+        </button>
+        {categories.map(cat => (
+          <button
+            class="px-2.5 py-1 rounded border border-transparent text-text-dim hover:text-text-main cert-filter-btn transition-all cursor-pointer"
+            data-cert-filter={cat}
+          >
+            {cat} ({categoryCounts[cat]})
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cert-grid">
       {normalizedCerts.map(cert => (
-        <div class="p-4 rounded-lg border border-stroke bg-panel/80 hover:border-stroke-hover transition-all flex flex-col justify-between shadow-card-subtle">
+        <div
+          class="cert-card p-4 rounded-lg border border-stroke bg-panel/80 hover:border-stroke-hover transition-all flex flex-col justify-between shadow-card-subtle"
+          data-cert-category={cert.category}
+        >
           <div>
-            <div class="flex items-center justify-between mb-1.5 font-mono text-[10px]">
+            <div class="flex items-center justify-between mb-1.5 font-mono text-[10px] gap-2">
               <span class="text-accent-cyan uppercase tracking-wider">
                 {cert.category}
               </span>
-              <span class="text-text-dim">
-                credential #{cert.order}
+              <span class="text-text-dim shrink-0">
+                {cert.issueDate || `#${cert.order}`}
               </span>
             </div>
             <h3 class="text-sm font-semibold text-text-main leading-snug">
@@ -129,7 +143,6 @@ const normalizedCerts = filteredCerts.map((c, index) => {
                 <span>View Certificate</span>
                 <span class="text-[10px]">↗</span>
               </a>
-              <span class="text-[10px] font-mono text-text-dim">drive document</span>
             </div>
           )}
         </div>
@@ -137,3 +150,28 @@ const normalizedCerts = filteredCerts.map((c, index) => {
     </div>
   </section>
 )}
+
+<script>
+  const certButtons = document.querySelectorAll('.cert-filter-btn');
+  const certCards = document.querySelectorAll('.cert-card') as NodeListOf<HTMLElement>;
+
+  certButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      certButtons.forEach(b => {
+        b.classList.remove('bg-surface', 'border-stroke', 'text-accent');
+        b.classList.add('border-transparent', 'text-text-dim');
+      });
+      btn.classList.add('bg-surface', 'border-stroke', 'text-accent');
+      btn.classList.remove('border-transparent', 'text-text-dim');
+
+      const filter = btn.getAttribute('data-cert-filter');
+      certCards.forEach(card => {
+        if (filter === 'all' || card.dataset.certCategory === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

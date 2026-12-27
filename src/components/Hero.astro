@@ -12,7 +12,7 @@ const { profile } = Astro.props;
   <div class="flex flex-wrap items-center gap-3 mb-6 text-xs font-mono">
     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-stroke bg-panel text-text-muted">
       <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-      <span>Pune, Maharashtra, India</span>
+      <span>{profile.location}</span>
       <span class="text-text-dim">·</span>
       <span class="text-accent">Available for select roles</span>
     </div>
@@ -31,7 +31,7 @@ const { profile } = Astro.props;
       </h1>
       
       <p class="text-base sm:text-lg font-mono text-accent-cyan mb-5">
-        Data Analyst &amp; Applied ML Engineer
+        {profile.headline}
       </p>
 
       <div class="space-y-3 text-text-muted text-sm sm:text-base leading-relaxed mb-8">
@@ -75,9 +75,10 @@ const { profile } = Astro.props;
 
         <button 
           id="hero-copy-email"
+          data-email={profile.email}
           class="px-4 py-2 rounded-md border border-stroke bg-panel hover:bg-surface hover:border-stroke-hover text-xs font-mono text-text-muted hover:text-text-main transition-all inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <span>kholadegopal12@gmail.com</span>
+          <span>{profile.email}</span>
           <span class="text-[10px] text-accent">📋</span>
         </button>
       </div>
@@ -167,9 +168,11 @@ const { profile } = Astro.props;
   const heroBtn = document.getElementById('hero-copy-email');
   if (heroBtn) {
     heroBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('kholadegopal12@gmail.com').then(() => {
+      const email = heroBtn.getAttribute('data-email') || '';
+      if (!email) return;
+      navigator.clipboard.writeText(email).then(() => {
         if ((window as any).showToast) {
-          (window as any).showToast('Copied kholadegopal12@gmail.com');
+          (window as any).showToast(`Copied ${email}`);
         }
       });
     });

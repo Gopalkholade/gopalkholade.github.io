@@ -101,18 +101,3 @@ export async function getProjects(category?: string): Promise<Project[]> {
     return filterFallback(category);
   }
 }
-
-export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  if (db) {
-    try {
-      const docSnap = await db.collection('projects').doc(slug).get();
-      if (docSnap.exists) {
-        return docSnap.data() as Project;
-      }
-    } catch {
-      // Continue to local fallback
-    }
-  }
-  
-  return fallbackProjects.find(p => p.slug === slug) || null;
-}

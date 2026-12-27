@@ -175,7 +175,10 @@ export async function generateResumePdf({ profile, experiences, categorizedSkill
   if (Array.isArray(profile.certifications) && profile.certifications.length > 0) {
     addSectionHeading('Certifications');
     for (const certification of profile.certifications) {
-      addBodyText(certification, {
+      const label = typeof certification === 'string'
+        ? certification
+        : (certification.issuer ? `${certification.title} (${certification.issuer})` : certification.title);
+      addBodyText(label, {
         fontSize: 8.5,
         bullet: { indent: 10 },
         indent: 10,

@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const htmlContent = renderMarkdown(project.readmeMarkdown);
+const htmlContent = await renderMarkdown(project.readmeMarkdown);
 const categoryLabel = project.category === 'ai-ml' ? 'Applied AI & ML' : 'Data Analytics & Pipelines';
 ---
 <Layout title={`${project.title} — Engineering Case Study`} description={project.description}>

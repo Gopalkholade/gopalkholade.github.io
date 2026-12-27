@@ -10,9 +10,11 @@ dotenv.config();
 function initFirebase() {
   if (getApps().length > 0) return getFirestore();
 
-  // Support inline GitHub Actions secret (JSON string) or local file
-  if (process.env.FIREBASE_SERVICE_ACCOUNT) {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+  // Support Base64-encoded GitHub Actions secret or local file
+  const b64Config = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64?.trim();
+  if (b64Config) {
+    const decodedJson = Buffer.from(b64Config, 'base64').toString('utf8');
+    const serviceAccount = JSON.parse(decodedJson);
     initializeApp({ credential: cert(serviceAccount) });
     return getFirestore();
   }
@@ -24,7 +26,7 @@ function initFirebase() {
     return getFirestore();
   }
 
-  throw new Error('Firebase credentials not found. Provide FIREBASE_SERVICE_ACCOUNT or serviceAccountKey.json.');
+  throw new Error('Firebase credentials not found. Provide FIREBASE_SERVICE_ACCOUNT_BASE64 or serviceAccountKey.json.');
 }
 
 // Taxonomy mapping for repository topics
@@ -115,6 +117,12 @@ function categorizeHarvestedSkills(allTopics) {
   return categorized;
 }
 
+function formatCertText(cert) {
+  if (typeof cert === 'string') return cert;
+  const title = cert?.title || '';
+  return cert?.issuer ? `${title} (${cert.issuer})` : title;
+}
+
 function generateMarkdownResume(profile, experiences, categorizedSkills, projects) {
   let md = `# ${profile.name || 'Gopal Kholade'}\n`;
   md += `**${profile.headline || 'Data & Machine Learning Analyst'}**\n`;
@@ -169,7 +177,7 @@ function generateMarkdownResume(profile, experiences, categorizedSkills, project
   if (Array.isArray(profile.certifications) && profile.certifications.length > 0) {
     md += `---\n\n### Certifications\n\n`;
     profile.certifications.forEach(cert => {
-      md += `- ${cert}\n`;
+      md += `- ${formatCertText(cert)}\n`;
     });
   }
 
@@ -230,12 +238,15 @@ async function buildResume() {
 
   // 3. Classify topics
   const categorizedSkills = categorizeHarvestedSkills(Array.from(rawTopics));
-  const { resumeName, ...profileData } = profile;
+  const { resumeName, phone: _phone, ...profileData } = profile;
 
   // Filter out foundation, introductory, and basic certs
   const excludeKeywords = ['foundation', 'introductory', 'introduction', 'basics', 'fundamental'];
   const filteredCerts = Array.isArray(profile.certifications)
-    ? profile.certifications.filter(c => !excludeKeywords.some(kw => c.toLowerCase().includes(kw)))
+    ? profile.certifications.filter(c => {
+        const text = typeof c === 'string' ? c : `${c?.title || ''}`;
+        return !excludeKeywords.some(kw => text.toLowerCase().includes(kw));
+      })
     : [];
 
   const resumeProfile = {

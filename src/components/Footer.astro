@@ -1,4 +1,5 @@
 ---
+import profileData from '../data/profile.json';
 ---
 <footer class="border-t border-stroke pt-12 pb-16 font-mono text-xs text-text-dim">
   <div class="max-w-5xl mx-auto px-5 sm:px-8">
@@ -21,15 +22,15 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <a 
-          href="mailto:kholadegopal12@gmail.com" 
+          href={`mailto:${profileData.email}`} 
           class="px-3.5 py-2 rounded bg-surface border border-stroke hover:border-accent/40 text-text-main hover:text-white transition-all inline-flex items-center gap-2"
         >
           <span class="text-accent">✉</span>
-          <span>kholadegopal12@gmail.com</span>
+          <span>{profileData.email}</span>
         </a>
 
         <a 
-          href="https://github.com/GopalKholade" 
+          href={profileData.githubUrl} 
           target="_blank" 
           rel="noopener noreferrer" 
           class="px-3 py-2 rounded bg-surface border border-stroke hover:border-stroke-hover text-text-muted hover:text-text-main transition-all inline-flex items-center gap-1.5"
@@ -39,7 +40,7 @@
         </a>
 
         <a 
-          href="https://www.linkedin.com/in/gopalkholade" 
+          href={profileData.linkedinUrl} 
           target="_blank" 
           rel="noopener noreferrer" 
           class="px-3 py-2 rounded bg-surface border border-stroke hover:border-stroke-hover text-text-muted hover:text-text-main transition-all inline-flex items-center gap-1.5"
@@ -49,7 +50,7 @@
         </a>
 
         <a 
-          href="/resume.pdf" 
+          href={profileData.resumeFile} 
           target="_blank" 
           rel="noopener noreferrer" 
           class="px-3 py-2 rounded border border-accent/30 bg-accent-dim text-accent hover:bg-accent/20 transition-all inline-flex items-center gap-1.5"
@@ -63,7 +64,7 @@
     <!-- Bottom metadata line -->
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
       <div class="flex items-center gap-2 text-text-dim">
-        <span>Gopal Kholade</span>
+        <span>{profileData.name}</span>
         <span>•</span>
         <span>Pune, IN</span>
         <span>•</span>

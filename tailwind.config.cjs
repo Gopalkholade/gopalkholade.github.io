@@ -15,7 +15,6 @@ module.exports = {
         'accent-dim': 'rgba(16, 185, 129, 0.08)',
         'accent-cyan': '#38bdf8',
         'accent-cyan-dim': 'rgba(56, 189, 248, 0.08)',
-        'accent-amber': '#f59e0b',
         'text-main': '#f1f5f9',
         'text-muted': '#94a3b8',
         'text-dim': '#64748b',

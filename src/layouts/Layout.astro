@@ -1,6 +1,8 @@
 ---
+import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import profileData from '../data/profile.json';
 
 interface Props {
   title: string;
@@ -11,6 +13,8 @@ const {
   title, 
   description = 'Data Analyst & Applied ML Engineer in Pune, India. Building automated ETL pipelines, predictive models, and local LLM workflows with Python, SQL, and PySpark.' 
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://gopalkholade.github.io').toString();
 ---
 <!doctype html>
 <html lang="en" class="dark scroll-smooth">
@@ -18,22 +22,28 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="canonical" href={canonicalUrl} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content="Gopal Kholade" />
+    <meta name="author" content={profileData.name} />
     <meta name="theme-color" content="#090d12" />
     
-    <!-- OpenGraph -->
+    <!-- OpenGraph & Twitter -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={profileData.name} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-canvas text-text-main font-sans antialiased selection:bg-accent/20 selection:text-accent min-h-screen flex flex-col relative">
+  <body data-email={profileData.email} class="bg-canvas text-text-main font-sans antialiased selection:bg-accent/20 selection:text-accent min-h-screen flex flex-col relative">
     <!-- Top accent border line -->
     <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-accent/40 to-transparent"></div>
 
@@ -72,8 +82,10 @@ const {
         if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
 
         if (e.key === 'c' || e.key === 'C') {
-          navigator.clipboard.writeText('kholadegopal12@gmail.com').then(() => {
-            (window as any).showToast('Copied kholadegopal12@gmail.com to clipboard');
+          const email = document.body.getAttribute('data-email') || '';
+          if (!email) return;
+          navigator.clipboard.writeText(email).then(() => {
+            (window as any).showToast(`Copied ${email} to clipboard`);
           });
         }
       });

@@ -1,10 +1,19 @@
+export type CertificationEntry =
+  | string
+  | {
+      title: string;
+      issuer?: string;
+      issueDate?: string;
+      credentialUrl?: string;
+      category?: string;
+    };
+
 export interface Profile {
   name: string;
   resumeName?: string;
   headline: string;
   bio: string;
   location: string;
-  phone?: string;
   email: string;
   linkedinUrl: string;
   githubUrl: string;
@@ -16,7 +25,7 @@ export interface Profile {
     aiAndML: string[];
     toolsAndCloud: string[];
   };
-  certifications?: string[];
+  certifications?: CertificationEntry[];
   education?: {
     institution: string;
     degree: string;
@@ -52,15 +61,4 @@ export interface Project {
   topics: string[];
   techStack: string[];
   readmeMarkdown: string;
-}
-
-export interface Certification {
-  id?: string;
-  title: string;
-  issuer: string;
-  issueDate?: string;
-  credentialUrl?: string;
-  category?: 'data-analytics' | 'ai-ml';
-  published?: boolean;
-  order?: number;
 }
