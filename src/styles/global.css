@@ -1,6 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: #090d12;
+  --color-panel: #0f141c;
+  --color-surface: #151b24;
+  --color-surface-hover: #1b2330;
+  --color-stroke: #222c3a;
+  --color-stroke-hover: #374558;
+  --color-accent: #10b981;
+  --color-accent-dim: rgba(16, 185, 129, 0.08);
+  --color-accent-cyan: #38bdf8;
+  --color-accent-cyan-dim: rgba(56, 189, 248, 0.08);
+  --color-text-main: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-text-dim: #64748b;
+  --color-code-bg: #0b0f15;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --shadow-glow-accent: 0 0 24px -4px rgba(16, 185, 129, 0.15);
+  --shadow-card-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+}
 
 :root {
   color-scheme: dark;

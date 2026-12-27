@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -21,5 +21,7 @@ export default defineConfig({
   output: 'static',
   site: resolveSiteUrl(),
   base: '/',
-  integrations: [tailwind()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });
