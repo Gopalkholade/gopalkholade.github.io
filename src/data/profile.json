@@ -2,13 +2,13 @@
   "name": "Gopal Kholade",
   "resumeName": "Gopal Kholade",
   "headline": "Data Analyst & Applied ML Engineer",
-  "bio": "Hi, I'm Gopal. I engineer reliable data pipelines, automated ETL workflows, and applied machine learning systems at On Direct Marketing Services in Pune. Day to day, I wrangle complex multi-source datasets with Python, SQL, and PySpark to build clean, validated data products. In my spare time, I experiment with parameter-efficient fine-tuning (PEFT/LoRA), local LLM quantization, and retrieval-augmented systems.",
+  "bio": "Hi, I'm Gopal. Most recently, I engineered reliable data pipelines, automated ETL workflows, and applied machine learning systems at On Direct Marketing Services in Pune (Dec 2024 – Nov 2026). Day to day, I wrangled complex multi-source datasets with Python, SQL, and PySpark to build clean, validated data products. I also experiment with parameter-efficient fine-tuning (PEFT/LoRA), local LLM quantization, and retrieval-augmented systems.",
   "location": "Pune, Maharashtra, India",
   "email": "kholadegopal12@gmail.com",
   "linkedinUrl": "https://www.linkedin.com/in/gopalkholade",
   "githubUrl": "https://github.com/GopalKholade",
   "resumeFile": "/resume.pdf",
-  "status": "Engineering data pipelines @ On Direct Marketing Services",
+  "status": "Open to Data Analyst & Applied ML Engineer roles",
   "skills": {
     "languages": [
       "Python",

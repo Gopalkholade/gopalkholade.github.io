@@ -4,8 +4,8 @@
     "company": "On Direct Marketing Services",
     "location": "Pune, Maharashtra, India",
     "startDate": "December 2024",
-    "endDate": "Present",
-    "isCurrent": true,
+    "endDate": "November 2026",
+    "isCurrent": false,
     "order": 1,
     "summary": "Engineering automated data extraction, validation pipelines, and business intelligence systems.",
     "achievements": [
